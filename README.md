@@ -1,6 +1,6 @@
 # Inkling 2 Mini on a 4080 Super
 
-The 4080 Super is Ada Lovelace, 16 GB. Serve it with llama.cpp for Windows. Take the CUDA 12.4 zip. The CUDA 13.5 zip in the same release is the Blackwell build.
+The 4080 Super is a 16 GB card. Serve it with llama.cpp for Windows, using the CUDA 12.4 zip.
 
 These are the settings running here: IQ3_S, the BF16 vision projector loaded with the model, 64k context, fp8 KV cache, reasoning effort high, temperature 0.8, top-p 1. The server name is `inkling-2-mini`.
 
