@@ -4,14 +4,14 @@ The 4080 Super is Ada Lovelace, 16 GB. Serve it with llama.cpp. The CUDA 12 buil
 
 These are the settings running here: IQ3_S, the BF16 vision projector loaded with the model, 64k context, fp8 KV cache, reasoning effort high, temperature 0.8, top-p 1. The server name is `inkling-2-mini`.
 
-llama.cpp has to be build **b12611** (21 Nov 2026) or newer. **b12845** is a current one: https://github.com/ggml-org/llama.cpp/releases/tag/b12845
+Use llama.cpp build **b12611** (21 Nov 2026) or newer. **b12845** is a current one: https://github.com/ggml-org/llama.cpp/releases/tag/b12845
 
 | System | Files |
 | --- | --- |
 | Linux | `llama-b12845-bin-ubuntu-cuda-12.8-x64.tar.gz` and `cudart-llama-b12845-bin-ubuntu-cuda-12.8-x64.tar.gz` |
 | Windows | `llama-b12845-bin-win-cuda-12.4-x64.zip` and `cudart-llama-bin-win-cuda-12.4-x64.zip` |
 
-Put `llama-server` on your PATH. A newer b-tag is fine. Leave the `cuda-13` archives.
+A newer b-tag is fine. Take the CUDA 12 archive from the table.
 
 ## Weights
 
@@ -30,9 +30,25 @@ hf download ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF \
 
 ## Start
 
-```bash
-./serve.sh
+On Windows, from a new terminal, once the folder is on PATH:
+
+```bat
+localmaxxing --inkling2mini
 ```
+
+`stop` frees the GPU. `status` shows what is on port 8080. That is the same command used here. The Windows file is `localmaxxing.cmd`, and Windows finds it when you type `localmaxxing`.
+
+Extract both Windows zips into one folder, for example `C:\llama`, so `llama-server.exe` and the CUDA dlls sit together. Clone this repo somewhere else, download the two weights into its `models` folder, then add both folders to the user PATH:
+
+1. Start menu, search for "environment variables", open "Edit environment variables for your account".
+2. Under User variables, select `Path`, then Edit, then New.
+3. Add the folder that contains `llama-server.exe`.
+4. Add the folder that contains `localmaxxing.cmd`.
+5. Close the old terminal and open a new one. `setx` from an existing window does not update that window.
+
+`localmaxxing.cmd` looks for `llama-server.exe` on PATH, then next to itself. The weights stay in `models\` beside the cmd file.
+
+Linux is `./serve.sh`, which passes the same flags.
 
 That script is:
 
