@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions
-rem Windows stand-in for: localmaxxing --inkling2mini
+rem Windows stand-in for: localmaxxing --inkling2mini  or  localmaxxing --qwen38
 rem Models live in models\ next to this file. llama-server.exe comes from PATH,
 rem or from this same folder if you dropped the CUDA 12 zip here.
 
@@ -39,7 +39,7 @@ goto usage
 :usage
 echo Usage: localmaxxing ^<--inkling2mini^|--qwen38^|stop^|status^>
 echo.
-echo   --inkling2mini   Inkling 2 Mini pi UD-IQ3_XXS, vision, DFlash2, 81920, reasoning high
+echo   --inkling2mini   Inkling 2 Mini pi UD-IQ3_XXS, DFlash2, 102400, q8_0 KV, vision on CPU, reasoning high
 echo   --qwen38         Qwen3.8 27B Hermes Q3_K_XL, 65536, q8_0 KV, vision on CPU, thinking off
 echo   stop             Free whatever is listening on port %PORT%
 echo   status           Show the listener on port %PORT%
@@ -85,24 +85,20 @@ if errorlevel 1 if not exist "%LLAMA%" (
   exit /b 1
 )
 call :stop
-echo Inkling 2 Mini pi UD-IQ3_XXS  81920  vision  DFlash2  reasoning high  http://127.0.0.1:%PORT%/v1
+echo Inkling 2 Mini pi UD-IQ3_XXS  102400  q8_0 KV  vision on CPU  DFlash2  reasoning high  http://127.0.0.1:%PORT%/v1
 "%LLAMA%" ^
   -m "%MODEL%" ^
-  --mmproj "%MMPROJ%" ^
-  --spec-draft-model "%DRAFT%" ^
-  --spec-type draft-dflash2 ^
-  --spec-draft-n-max 7 --spec-draft-n-min 0 ^
+  -md "%DRAFT%" ^
+  -ngl 99 -ngld 99 ^
+  --spec-type draft-dflash2 --spec-draft-n-max 7 --spec-draft-n-ubatch 128 ^
+  --mmproj "%MMPROJ%" --no-mmproj-offload ^
   --alias inkling-2-mini ^
-  -ngl 99 ^
-  -c 81920 ^
-  -fa on ^
-  -ctk f8_e4m3 ^
-  -ctv f8_e4m3 ^
   --jinja ^
-  --reasoning on ^
-  --reasoning-effort high ^
+  --chat-template-kwargs "{""reasoning_effort"":""high""}" ^
   --temp 0.8 --top-p 1 ^
-  --host 127.0.0.1 --port %PORT%
+  -c 102400 -np 1 -fa on ^
+  -ctk q8_0 -ctv q8_0 -ub 256 ^
+  --host 127.0.0.1 --port %PORT% -fit off
 exit /b %ERRORLEVEL%
 
 :launch_qwen
