@@ -9,7 +9,7 @@ Stop and ask the user which setup they want. Do not choose for them. Do not down
 - **Pi.** Inkling 2 Mini, pi-adapted `UD-IQ3_XXS`, 102400 context, DFlash 2, vision in system RAM, reasoning effort high. Command: `localmaxxing --inkling2mini`
 - **Hermes.** Qwen3.8 27B Hermes `Q3_K_XL`, 65536 context, MTP, vision in system RAM, thinking off. Command: `localmaxxing --qwen38`
 
-Wait for the answer, then follow only that section. If a server is already running, `localmaxxing stop` before the other one.
+Wait for the answer, then follow only that section.
 
 ## llama.cpp
 
